@@ -83,7 +83,7 @@ async function generateNoticePdf(id){const saved=noticePdfData[String(id)];if(!s
 // Replace the existing NIT identifiers and the date entries with saved values.
 coverPdf(page,75,73,350,14);drawAtTop(page,note.nit_number||'',76,75.2,8.2,font,black,345);coverPdf(page,455,73,48,14);drawAtTop(page,pdfDate(note.nit_date,'dotted'),455.5,75.2,8.2,font,black,46);
 const saleDate=pdfDate(note.sale_start_date,'dotted'),dropDate=pdfDate(note.drop_deadline,'dotted'),openDate=pdfDate(note.opening_date,'dotted'),saleTime=pdfTime(note.sale_start_time),dropTime=pdfTime(note.drop_deadline_time),openTime=pdfTime(note.opening_time);
-coverPdf(page,425,179,92,12);drawAtTop(page,pdfDate(note.sale_start_date,'slash')+' at '+pdfTimeHours(note.sale_start_time),426,181.5,7.05,font,black,91);
+coverPdf(page,425,179,85,12);drawAtTop(page,pdfDate(note.sale_start_date,'slash')+' at '+pdfTimeHours(note.sale_start_time),426,181.5,7.05,font,black,83);
 coverPdf(page,40,188,99,12);drawAtTop(page,pdfDate(note.drop_deadline,'slash')+' up to '+pdfTimeHours(note.drop_deadline_time),42,190.4,7.05,font,black,96);
 coverPdf(page,160,197,184,12);drawAtTop(page,pdfTimeHours(note.drop_deadline_time)+' (as per server clock) on '+pdfDate(note.drop_deadline,'slash')+' ('+new Date(note.drop_deadline+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'})+')',161,199.2,7.05,font,black,181);
 coverPdf(page,220,416,190,14);drawAtTop(page,'From '+saleDate+'   Time - '+saleTime,221,418.3,9.2,font,black,188);
