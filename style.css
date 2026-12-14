@@ -31,12 +31,10 @@
 .notice-form-card{border-color:#cfe4d6;background:linear-gradient(180deg,#fff,#f7fbf8)}.notice-form-card h2{color:#1c6244}.notice-work-summary{color:#718477}
 
 .notice-table-card .pdf-data-table tbody tr{cursor:pointer}.notice-table-card .pdf-data-table input[type=checkbox]{margin:0 auto;display:block}.notice-table-card .pdf-data-table tr.is-selected td[data-label="Select"]{background:#d5ecd9}
-/* The notice editor opens as a dialog instead of adding a block below the work table. */
-.notice-dialog{width:min(680px,calc(100% - 28px));max-width:680px;max-height:calc(100vh - 30px);padding:0;border:0;border-radius:13px;background:transparent;overflow:auto;box-shadow:0 24px 80px rgba(14,37,27,.28)}
-.notice-dialog::backdrop{background:rgba(18,39,30,.52);backdrop-filter:blur(3px)}
-.notice-dialog-card{position:relative;background:#fff;border:1px solid #dce9e0;border-radius:13px;padding:25px 27px;box-shadow:0 5px 20px rgba(30,70,49,.1)}
-.notice-dialog-card h2{font:700 18px Manrope,sans-serif;color:#1e6044;margin:0 35px 7px 0}
-.notice-dialog-card .muted{margin:0 0 18px;color:#829289}
-.dialog-close{position:absolute;top:16px;right:17px;width:31px;height:31px;border:1px solid #e5ece7;border-radius:50%;background:#f7faf8;color:#607266;font-size:21px;line-height:1}
-.dialog-close:hover{background:#eaf5ee;color:#176345}
-@media(max-width:600px){.notice-dialog-card{padding:22px 17px}.notice-dialog .formgrid{grid-template-columns:1fr}.notice-dialog .formgrid .wide{grid-column:auto}.notice-dialog .notice-form-actions{flex-wrap:wrap}.notice-dialog .notice-form-actions .primary{flex:1;justify-content:center}}
+/* Full-page notice builder and red-highlighted fields from the supplied NIT PDF */
+.selected-work-summary{border-color:#dce9e0;background:linear-gradient(120deg,#fff,#f5faf6)}
+.summary-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}.summary-heading .eyebrow{margin:0 0 5px;color:#7b9282}.summary-heading h2{margin:0;font:700 15px Manrope,sans-serif;color:#2b4535}
+.selected-work-list{display:grid;gap:7px}.selected-work-list>div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 11px;border:1px solid #e6eee8;border-radius:7px;background:#fff}.selected-work-list b{font-size:10px;color:#246849}.selected-work-list span{font-size:10px;color:#48594d;overflow-wrap:anywhere}.selected-work-list small{font-size:9px;color:#89978d}
+.notice-input-card{border-color:#eadfdd}.notice-input-card h2{font:700 16px Manrope,sans-serif;color:#34483d;margin:0 0 5px}.notice-input-grid{margin-top:18px}.notice-input-grid label{color:#9b514b;line-height:1.4}.notice-input-grid input{height:42px;border:1px solid #e7b8b3;background:#fffafa;border-radius:7px;padding:0 11px;font:12px 'DM Sans',sans-serif;color:#34463b}.notice-input-grid input::placeholder{color:#c39b97}.notice-input-grid input:focus{outline:0;border-color:#cf665b;box-shadow:0 0 0 3px rgba(207,102,91,.13);background:#fff}
+.notice-input-grid input[type=date],.notice-input-grid input[type=time]{accent-color:#c4544c}.notice-form-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:19px;padding-top:15px;border-top:1px solid #edf0ed}.notice-input-card .primary{padding:11px 17px}
+@media(max-width:760px){.selected-work-list>div{grid-template-columns:1fr;gap:4px}.selected-work-list small{margin-top:2px}.summary-heading{align-items:flex-start;flex-direction:column}.notice-input-grid{grid-template-columns:1fr}}
