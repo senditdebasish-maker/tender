@@ -29,3 +29,5 @@
 .row-create-notice{display:inline-flex;align-items:center;justify-content:center;border:1px solid #badcc7;background:linear-gradient(135deg,#e9f7ee,#d9f0e1);color:#176542;border-radius:6px;padding:6px 9px;font:700 8px 'DM Sans',sans-serif;white-space:nowrap;box-shadow:0 1px 3px rgba(21,88,54,.08);transition:transform .15s,box-shadow .15s,background .15s}
 .row-create-notice:hover{background:#ccebd6;box-shadow:0 3px 9px rgba(21,88,54,.15);transform:translateY(-1px)}
 .notice-form-card{border-color:#cfe4d6;background:linear-gradient(180deg,#fff,#f7fbf8)}.notice-form-card h2{color:#1c6244}.notice-work-summary{color:#718477}
+
+.notice-table-card .pdf-data-table tbody tr{cursor:pointer}.notice-table-card .pdf-data-table input[type=checkbox]{margin:0 auto;display:block}.notice-table-card .pdf-data-table tr.is-selected td[data-label="Select"]{background:#d5ecd9}
