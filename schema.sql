@@ -60,4 +60,14 @@ CREATE TABLE IF NOT EXISTS tender_notice_works (
  FOREIGN KEY (notice_id) REFERENCES tender_notices(id) ON DELETE CASCADE,
  FOREIGN KEY (work_id) REFERENCES master_works(id) ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS tender_notice_participants (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ notice_id INT UNSIGNED NOT NULL,
+ work_id INT UNSIGNED NOT NULL,
+ participant_name VARCHAR(255) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ INDEX idx_notice_work (notice_id, work_id),
+ FOREIGN KEY (notice_id) REFERENCES tender_notices(id) ON DELETE CASCADE,
+ FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE
+);
 INSERT IGNORE INTO users(name,email,password_hash) VALUES ('Arjun Mukherjee','demo@tenderdesk.in','$2b$12$VzPcyE01hw9Y.IC76aZPQepTIiNlDE4JbzR0oqzV.uMv0vLOGRmx.');
