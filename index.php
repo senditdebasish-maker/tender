@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
           $stmt->execute([$ids[0],$title,$selected[0]['client']??'',substr($selected[0]['contract_value']??'',0,100),$nullableDate('drop_deadline'),$scope,substr($nit,0,80),$nullableDate('nit_date'),$nullableDate('sale_start_date'),$nullableTime('sale_start_time'),$nullableDate('drop_deadline'),$nullableTime('drop_deadline_time'),$nullableDate('opening_date'),$nullableTime('opening_time'),substr(trim($_POST['memo_number']??''),0,80),$nullableDate('memo_date')]);
           $noticeId=(int)$pdo->lastInsertId();$link=$pdo->prepare('INSERT INTO tender_notice_works(notice_id,work_id,site_details,source_of_fund,tendered_amount,earnest_money,required_credential,completion_period) VALUES(?,?,?,?,?,?,?,?)');foreach($ids as $workId){$detail=(array)($_POST['work_details'][$workId]??[]);$link->execute([$noticeId,$workId,substr(trim($detail['site_details']??''),0,2000),substr(trim($detail['source_of_fund']??''),0,255),substr(trim($detail['tendered_amount']??''),0,100),substr(trim($detail['earnest_money']??''),0,100),substr(trim($detail['required_credential']??''),0,2000),substr(trim($detail['completion_period']??''),0,100)]);}
           $pdo->commit();$_SESSION['flash']=count($ids).' work item(s) linked to the tender notice.';$_SESSION['download_notice_id']=$noticeId;
-        }catch(Throwable $e){$pdo->rollBack();$error='Could not save this tender notice. Please try again.';}
+        }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();error_log('Tender notice save failed: '.$e->getMessage());$error='Could not save this tender notice. Check the XAMPP PHP error log for details and verify the database migration completed.';}
       }
     }
   }
