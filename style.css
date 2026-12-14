@@ -31,3 +31,12 @@
 .notice-form-card{border-color:#cfe4d6;background:linear-gradient(180deg,#fff,#f7fbf8)}.notice-form-card h2{color:#1c6244}.notice-work-summary{color:#718477}
 
 .notice-table-card .pdf-data-table tbody tr{cursor:pointer}.notice-table-card .pdf-data-table input[type=checkbox]{margin:0 auto;display:block}.notice-table-card .pdf-data-table tr.is-selected td[data-label="Select"]{background:#d5ecd9}
+/* The notice editor opens as a dialog instead of adding a block below the work table. */
+.notice-dialog{width:min(680px,calc(100% - 28px));max-width:680px;max-height:calc(100vh - 30px);padding:0;border:0;border-radius:13px;background:transparent;overflow:auto;box-shadow:0 24px 80px rgba(14,37,27,.28)}
+.notice-dialog::backdrop{background:rgba(18,39,30,.52);backdrop-filter:blur(3px)}
+.notice-dialog-card{position:relative;background:#fff;border:1px solid #dce9e0;border-radius:13px;padding:25px 27px;box-shadow:0 5px 20px rgba(30,70,49,.1)}
+.notice-dialog-card h2{font:700 18px Manrope,sans-serif;color:#1e6044;margin:0 35px 7px 0}
+.notice-dialog-card .muted{margin:0 0 18px;color:#829289}
+.dialog-close{position:absolute;top:16px;right:17px;width:31px;height:31px;border:1px solid #e5ece7;border-radius:50%;background:#f7faf8;color:#607266;font-size:21px;line-height:1}
+.dialog-close:hover{background:#eaf5ee;color:#176345}
+@media(max-width:600px){.notice-dialog-card{padding:22px 17px}.notice-dialog .formgrid{grid-template-columns:1fr}.notice-dialog .formgrid .wide{grid-column:auto}.notice-dialog .notice-form-actions{flex-wrap:wrap}.notice-dialog .notice-form-actions .primary{flex:1;justify-content:center}}
