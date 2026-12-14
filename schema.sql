@@ -50,6 +50,12 @@ CREATE TABLE IF NOT EXISTS tender_notices (
 CREATE TABLE IF NOT EXISTS tender_notice_works (
  notice_id INT UNSIGNED NOT NULL,
  work_id INT UNSIGNED NOT NULL,
+ site_details TEXT,
+ source_of_fund VARCHAR(255) NOT NULL DEFAULT '',
+ tendered_amount VARCHAR(100) NOT NULL DEFAULT '',
+ earnest_money VARCHAR(100) NOT NULL DEFAULT '',
+ required_credential TEXT,
+ completion_period VARCHAR(100) NOT NULL DEFAULT '',
  PRIMARY KEY (notice_id, work_id),
  FOREIGN KEY (notice_id) REFERENCES tender_notices(id) ON DELETE CASCADE,
  FOREIGN KEY (work_id) REFERENCES master_works(id) ON DELETE CASCADE
