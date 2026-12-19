@@ -66,7 +66,7 @@ function ensureTenderSchema(PDO $pdo): void {
     'tender_notice_works' => [
       'site_details' => 'TEXT NULL', 'source_of_fund' => "VARCHAR(255) NOT NULL DEFAULT ''",
       'tendered_amount' => "VARCHAR(100) NOT NULL DEFAULT ''", 'earnest_money' => "VARCHAR(100) NOT NULL DEFAULT ''",
-      'required_credential' => 'TEXT NULL', 'completion_period' => "VARCHAR(100) NOT NULL DEFAULT ''"
+      'required_credential' => 'TEXT NULL', 'completion_period' => "VARCHAR(100) NOT NULL DEFAULT ''", 'technical_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'technical_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''"
     ]
   ];
   $check = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND COLUMN_NAME=?');
