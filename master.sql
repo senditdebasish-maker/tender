@@ -5,6 +5,21 @@ USE tenderdesk;
 
 SET @db_name = DATABASE();
 
+-- Create the financial bids table when this installation has not created it yet.
+CREATE TABLE IF NOT EXISTS tender_financial_bids (
+  notice_id INT UNSIGNED NOT NULL,
+  work_id INT UNSIGNED NOT NULL,
+  agency_id INT UNSIGNED NOT NULL,
+  quoted_amount DECIMAL(15,2) NOT NULL,
+  quoted_percentage DECIMAL(8,3) NULL,
+  quote_sign CHAR(1) NOT NULL DEFAULT '-',
+  bid_file VARCHAR(255) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (notice_id, work_id, agency_id),
+  CONSTRAINT fk_tfb_work FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE,
+  CONSTRAINT fk_tfb_agency FOREIGN KEY (agency_id) REFERENCES agencies(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- Per-work technical and financial status/document fields
 SET @sql = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=@db_name AND TABLE_NAME='tender_notice_works' AND COLUMN_NAME='site_details')=0, 'ALTER TABLE tender_notice_works ADD COLUMN site_details TEXT NULL', 'SELECT 1'); PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 SET @sql = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=@db_name AND TABLE_NAME='tender_notice_works' AND COLUMN_NAME='source_of_fund')=0, "ALTER TABLE tender_notice_works ADD COLUMN source_of_fund VARCHAR(255) NOT NULL DEFAULT ''", 'SELECT 1'); PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
