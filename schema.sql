@@ -93,6 +93,8 @@ CREATE TABLE IF NOT EXISTS tender_financial_bids (
  work_id INT UNSIGNED NOT NULL,
  agency_id INT UNSIGNED NOT NULL,
  quoted_amount DECIMAL(15,2) NOT NULL,
+ quoted_percentage DECIMAL(8,3) NULL,
+ quote_sign CHAR(1) NOT NULL DEFAULT '-',
  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
  PRIMARY KEY (notice_id, work_id, agency_id),
  FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE,

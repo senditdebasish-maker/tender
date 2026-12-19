@@ -60,6 +60,8 @@ function ensureTenderSchema(PDO $pdo): void {
     work_id INT UNSIGNED NOT NULL,
     agency_id INT UNSIGNED NOT NULL,
     quoted_amount DECIMAL(15,2) NOT NULL,
+    quoted_percentage DECIMAL(8,3) NULL,
+    quote_sign CHAR(1) NOT NULL DEFAULT '-',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (notice_id, work_id, agency_id),
     CONSTRAINT fk_tfb_work FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE,
@@ -72,6 +74,9 @@ function ensureTenderSchema(PDO $pdo): void {
       'drop_deadline' => 'DATE NULL', 'drop_deadline_time' => 'TIME NULL',
       'opening_date' => 'DATE NULL', 'opening_time' => 'TIME NULL',
       'memo_number' => "VARCHAR(80) NOT NULL DEFAULT ''", 'memo_date' => 'DATE NULL'
+    ],
+    'tender_financial_bids' => [
+      'quoted_percentage' => 'DECIMAL(8,3) NULL', 'quote_sign' => "CHAR(1) NOT NULL DEFAULT '-'"
     ],
     'tender_notice_works' => [
       'site_details' => 'TEXT NULL', 'source_of_fund' => "VARCHAR(255) NOT NULL DEFAULT ''",
