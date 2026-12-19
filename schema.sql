@@ -58,6 +58,8 @@ CREATE TABLE IF NOT EXISTS tender_notice_works (
  completion_period VARCHAR(100) NOT NULL DEFAULT '',
  technical_status VARCHAR(20) NOT NULL DEFAULT 'Pending',
  technical_doc_file VARCHAR(255) NOT NULL DEFAULT '',
+ financial_status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+ financial_doc_file VARCHAR(255) NOT NULL DEFAULT '',
  PRIMARY KEY (notice_id, work_id),
  FOREIGN KEY (notice_id) REFERENCES tender_notices(id) ON DELETE CASCADE,
  FOREIGN KEY (work_id) REFERENCES master_works(id) ON DELETE CASCADE
@@ -95,6 +97,7 @@ CREATE TABLE IF NOT EXISTS tender_financial_bids (
  quoted_amount DECIMAL(15,2) NOT NULL,
  quoted_percentage DECIMAL(8,3) NULL,
  quote_sign CHAR(1) NOT NULL DEFAULT '-',
+ bid_file VARCHAR(255) NOT NULL DEFAULT '',
  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
  PRIMARY KEY (notice_id, work_id, agency_id),
  FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE,
