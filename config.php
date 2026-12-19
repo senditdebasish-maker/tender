@@ -55,6 +55,16 @@ function ensureTenderSchema(PDO $pdo): void {
   // Carry forward any participant names saved by the previous version.
   $pdo->exec("INSERT INTO agencies (agency_name) SELECT DISTINCT t.participant_name FROM tender_notice_participants t WHERE t.participant_name<>'' AND NOT EXISTS (SELECT 1 FROM agencies a WHERE a.agency_name=t.participant_name AND a.mobile_no='')");
   $pdo->exec("UPDATE tender_notice_participants t JOIN agencies a ON a.agency_name=t.participant_name AND a.mobile_no='' SET t.agency_id=a.id WHERE t.agency_id IS NULL AND t.participant_name<>''");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS tender_financial_bids (
+    notice_id INT UNSIGNED NOT NULL,
+    work_id INT UNSIGNED NOT NULL,
+    agency_id INT UNSIGNED NOT NULL,
+    quoted_amount DECIMAL(15,2) NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (notice_id, work_id, agency_id),
+    CONSTRAINT fk_tfb_work FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE,
+    CONSTRAINT fk_tfb_agency FOREIGN KEY (agency_id) REFERENCES agencies(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
   $required = [
     'tender_notices' => [
       'nit_number' => "VARCHAR(80) NOT NULL DEFAULT ''", 'nit_date' => 'DATE NULL',
