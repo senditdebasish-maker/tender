@@ -75,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
       }
     }
   }
+  }
   if(!$error){$redirectTab=(in_array($action,['add_notice','update_notice'],true)&&!empty($_POST['publish_notice']))?'technical-progress':($_POST['tab']??'dashboard');header('Location: index.php?tab='.urlencode($redirectTab));exit;}
 }
 if(!logged_in()): ?>
