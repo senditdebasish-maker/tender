@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS tender_notices (
 CREATE TABLE IF NOT EXISTS tender_notice_works (
  notice_id INT UNSIGNED NOT NULL,
  work_id INT UNSIGNED NOT NULL,
+ work_name TEXT NULL,
  site_details TEXT,
  source_of_fund VARCHAR(255) NOT NULL DEFAULT '',
  tendered_amount VARCHAR(100) NOT NULL DEFAULT '',

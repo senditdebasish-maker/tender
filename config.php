@@ -81,7 +81,7 @@ function ensureTenderSchema(PDO $pdo): void {
       'quoted_percentage' => 'DECIMAL(8,3) NULL', 'quote_sign' => "CHAR(1) NOT NULL DEFAULT '-'", 'bid_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'financial_decision' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'financial_rejection_reason' => 'TEXT NULL'
     ],
     'tender_notice_works' => [
-      'site_details' => 'TEXT NULL', 'source_of_fund' => "VARCHAR(255) NOT NULL DEFAULT ''",
+      'work_name' => 'TEXT NULL', 'site_details' => 'TEXT NULL', 'source_of_fund' => "VARCHAR(255) NOT NULL DEFAULT ''",
       'tendered_amount' => "VARCHAR(100) NOT NULL DEFAULT ''", 'earnest_money' => "VARCHAR(100) NOT NULL DEFAULT ''",
       'required_credential' => 'TEXT NULL', 'completion_period' => "VARCHAR(100) NOT NULL DEFAULT ''", 'technical_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'technical_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'financial_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'financial_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'aoc_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'aoc_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'tender_id' => 'VARCHAR(100) NULL DEFAULT NULL'
     ]
