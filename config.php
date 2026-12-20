@@ -83,7 +83,7 @@ function ensureTenderSchema(PDO $pdo): void {
     'tender_notice_works' => [
       'site_details' => 'TEXT NULL', 'source_of_fund' => "VARCHAR(255) NOT NULL DEFAULT ''",
       'tendered_amount' => "VARCHAR(100) NOT NULL DEFAULT ''", 'earnest_money' => "VARCHAR(100) NOT NULL DEFAULT ''",
-      'required_credential' => 'TEXT NULL', 'completion_period' => "VARCHAR(100) NOT NULL DEFAULT ''", 'technical_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'technical_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'financial_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'financial_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'aoc_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'aoc_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'tender_id' => "VARCHAR(100) NOT NULL DEFAULT ''"
+      'required_credential' => 'TEXT NULL', 'completion_period' => "VARCHAR(100) NOT NULL DEFAULT ''", 'technical_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'technical_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'financial_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'financial_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'aoc_status' => "VARCHAR(20) NOT NULL DEFAULT 'Pending'", 'aoc_doc_file' => "VARCHAR(255) NOT NULL DEFAULT ''", 'tender_id' => 'VARCHAR(100) NULL DEFAULT NULL'
     ]
   ];
   $check = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND COLUMN_NAME=?');
@@ -93,6 +93,17 @@ function ensureTenderSchema(PDO $pdo): void {
       if (!(int)$check->fetchColumn()) $pdo->exec("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
     }
   }
+  // Tender ID identifies one work globally: use NULL for unassigned rows and a unique DB key.
+  $tenderColumn = $pdo->query("SELECT IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tender_notice_works' AND COLUMN_NAME='tender_id'")->fetchColumn();
+  if ($tenderColumn === 'NO') {
+    $pdo->exec('ALTER TABLE tender_notice_works MODIFY COLUMN tender_id VARCHAR(100) NULL DEFAULT NULL');
+    $pdo->exec("UPDATE tender_notice_works SET tender_id=NULL WHERE TRIM(COALESCE(tender_id,''))=''");
+  }
+  $hasTenderIndex = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tender_notice_works' AND INDEX_NAME='uq_tender_id_global'")->fetchColumn();
+  if (!$hasTenderIndex) $pdo->exec("UPDATE tender_notice_works SET tender_id=NULL WHERE TRIM(COALESCE(tender_id,''))=''");
+  $duplicateTenderIds = (int)$pdo->query("SELECT COUNT(*) FROM (SELECT tender_id FROM tender_notice_works WHERE tender_id IS NOT NULL GROUP BY tender_id HAVING COUNT(*)>1) duplicate_ids")->fetchColumn();
+  if (!$hasTenderIndex && !$duplicateTenderIds) $pdo->exec('ALTER TABLE tender_notice_works ADD UNIQUE KEY uq_tender_id_global (tender_id)');
+  elseif (!$hasTenderIndex) error_log('TenderDesk: duplicate Tender IDs exist; resolve them before adding uq_tender_id_global.');
 }
 function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 function logged_in() { return !empty($_SESSION['user_id']); }

@@ -62,8 +62,9 @@ CREATE TABLE IF NOT EXISTS tender_notice_works (
  financial_doc_file VARCHAR(255) NOT NULL DEFAULT '',
  aoc_status VARCHAR(20) NOT NULL DEFAULT 'Pending',
  aoc_doc_file VARCHAR(255) NOT NULL DEFAULT '',
- tender_id VARCHAR(100) NOT NULL DEFAULT '',
+ tender_id VARCHAR(100) NULL DEFAULT NULL,
  PRIMARY KEY (notice_id, work_id),
+ UNIQUE KEY uq_tender_id_global (tender_id),
  FOREIGN KEY (notice_id) REFERENCES tender_notices(id) ON DELETE CASCADE,
  FOREIGN KEY (work_id) REFERENCES master_works(id) ON DELETE CASCADE
 );
