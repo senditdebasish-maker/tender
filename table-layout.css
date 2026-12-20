@@ -1,22 +1,11 @@
-/* System-wide table sizing: fit desktop containers; preserve usable horizontal scrolling on phones. */
-.tablewrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
-.tablewrap>table{width:100%;max-width:100%;margin:0}
-@media(min-width:761px){
- .tablewrap>table:not(.pdf-data-table){width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
- .tablewrap>table:not(.pdf-data-table) th,.tablewrap>table:not(.pdf-data-table) td{min-width:0!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.45}
- .tablewrap>table:not(.pdf-data-table) th{padding:10px 8px;font-size:8px;letter-spacing:.2px}
- .tablewrap>table:not(.pdf-data-table) td{padding:10px 8px;font-size:9px}
- .tablewrap>table:not(.pdf-data-table) input,.tablewrap>table:not(.pdf-data-table) select{max-width:100%;min-width:0}
- .tablewrap>table:not(.pdf-data-table) input[type=file]{width:100%;font-size:8px}
- .nit-works-table th:last-child,.nit-works-table td:last-child{position:sticky;right:0;z-index:5;background:#fff;box-shadow:-6px 0 10px rgba(24,52,33,.055)}
- .nit-works-table th:last-child{z-index:6;background:#f3f7f4}
-}
-@media(max-width:760px){
- .tablewrap{width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
- .tablewrap>table:not(.pdf-data-table){width:max-content;max-width:none;min-width:720px}
- .nit-works-table{min-width:1050px!important;table-layout:fixed!important}
- .opening-calculation-card .tablewrap>table{min-width:1100px!important}
- .financial-bids-table{min-width:900px!important}
- .agency-table{min-width:920px!important}
- .participant-decision-table,.financial-decision-table{min-width:760px!important}
-}
+/* Final system-wide table fit rules: no table may exceed its content card or viewport. */
+html body .content .tablewrap{display:block;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;}
+html body .content .tablewrap>table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;margin:0!important;}
+html body .content .tablewrap>table th,html body .content .tablewrap>table td{min-width:0!important;max-width:100%!important;padding:9px 7px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word;line-height:1.4;}
+html body .content .tablewrap>table th{font-size:8px!important;letter-spacing:.12px;}
+html body .content .tablewrap>table td{font-size:9px!important;}
+html body .content .tablewrap>table input,html body .content .tablewrap>table select,html body .content .tablewrap>table textarea{width:100%;min-width:0!important;max-width:100%!important;}
+html body .content .tablewrap>table input[type=file]{font-size:8px;}
+html body .content .nit-works-table th:last-child,html body .content .nit-works-table td:last-child{position:sticky;right:0;z-index:5;background:#fff;box-shadow:-5px 0 9px rgba(24,52,33,.06)}
+html body .content .nit-works-table th:last-child{z-index:6;background:#f3f7f4}
+@media(max-width:760px){html body .content .tablewrap>table th{font-size:7px!important;padding:7px 4px!important}html body .content .tablewrap>table td{font-size:8px!important;padding:7px 4px!important}.work-action-stack{min-width:0}.agency-name-chips{min-width:0}.financial-bids-table .bid-file-cell input[type=file]{font-size:7px}}
