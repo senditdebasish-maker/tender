@@ -120,3 +120,19 @@
 @media(hover:none){button,a,.side nav a{ -webkit-tap-highlight-color:rgba(23,100,61,.12)}button:active,a:active{transform:scale(.99)}}
 @media(max-width:760px){body:not(.login) .side nav a .nav-icon{display:block;font-size:17px;line-height:1}.side nav a .nav-label{display:block;max-width:100%;font-size:9px;line-height:1.15;font-weight:600;overflow-wrap:anywhere}.side nav a.active .nav-label{font-weight:800}}
 @media(max-width:760px){.login{padding:16px;place-items:center}.login-box{width:100%;max-width:420px;padding:25px 21px;border-radius:18px}.login-box .logo{margin-bottom:25px}.login-box h1{font-size:25px}.login-box input:not([type=hidden]){min-height:48px;font-size:16px}.login-box .primary{min-height:48px;font-size:14px}}
+@media(max-width:760px){
+  /* Keep the bottom tab bar below every dialog and preserve access to account actions. */
+  body:not(.login) .side{z-index:900!important;scroll-margin-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .fund-modal,.participants-modal,.finalize-preview-modal,.agency-details-modal{z-index:1300!important}
+  .mobile-account-toggle{border:0;cursor:pointer;font:700 11px 'DM Sans',sans-serif}
+  .mobile-account-menu{position:fixed;z-index:1400;top:60px;right:12px;width:min(250px,calc(100vw - 24px));padding:14px;border:1px solid #dce6de;border-radius:14px;background:#fff;box-shadow:0 12px 35px rgba(20,45,29,.2)}
+  .mobile-account-menu:not([hidden]){display:grid;gap:12px}.mobile-account-menu[hidden]{display:none!important}.mobile-account-menu>b{font-size:13px;color:#20372a;overflow-wrap:anywhere}.mobile-account-menu form,.mobile-account-menu button{width:100%}.mobile-account-menu button{justify-content:center}
+  body:not(.login) .side nav{scroll-snap-type:x proximity}.side nav a{scroll-snap-align:center}
+}
+@media(max-width:760px){
+  /* Keyboard access and clear horizontal-scroll affordance for dense records. */
+  body:not(.login) :focus-visible{outline:3px solid #3e9460!important;outline-offset:2px}
+  .tablewrap:has(.agency-table)::after,.tablewrap:has(.participant-decision-table)::after,.tablewrap:has(.financial-decision-table)::after,.tablewrap:has(.financial-bids-table)::after{content:'Swipe sideways to see all columns →';display:block;padding:9px 11px;background:#f4f8f4;color:#5c7063;font-size:10px;line-height:1.35}
+  .side nav a{scroll-margin-inline:12px}
+  .mobile-account-menu button{min-height:46px}
+}
