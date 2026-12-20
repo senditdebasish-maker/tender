@@ -1,0 +1,84 @@
+/* TenderDesk visual refresh — presentation-only styles; workflow and behavior are unchanged. */
+:root{--td-ink:#17251d;--td-ink-soft:#34463a;--td-muted:#69796e;--td-line:#e1e9e2;--td-canvas:#f3f6f3;--td-surface:#fff;--td-green:#17643d;--td-green-strong:#105331;--td-green-soft:#eaf4ed;--td-green-tint:#f5faf6;--td-shadow:0 10px 28px rgba(27,54,36,.055);--td-radius:15px}
+body:not(.login){background:var(--td-canvas);color:var(--td-ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body:not(.login) a{transition:color .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+body:not(.login) .side{background:#fff;border-right:1px solid #e4ebe5;box-shadow:4px 0 24px rgba(26,51,34,.025)}
+body:not(.login) .logo{letter-spacing:-.7px;color:#12452f}
+body:not(.login) .logo b{color:#20382a}
+body:not(.login) .side>.eyebrow{color:#75877a;font-weight:800;letter-spacing:1.35px}
+body:not(.login) .side nav{gap:6px}
+body:not(.login) .side nav a{position:relative;display:flex;align-items:center;gap:11px;min-height:44px;padding:10px 12px;border-radius:10px;color:#57685d;font-weight:600;transition:background .16s ease,color .16s ease,transform .16s ease}
+body:not(.login) .side nav a .nav-icon{display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:7px;color:#728378;font-size:15px;line-height:1}
+body:not(.login) .side nav a .nav-label{font-size:12px}
+body:not(.login) .side nav a:hover{background:#f3f8f4;color:#155c37;transform:translateX(2px)}
+body:not(.login) .side nav a.active{background:linear-gradient(100deg,#e8f4eb,#f2f8f3);color:#145b36;font-weight:800;box-shadow:inset 3px 0 #24824c}
+body:not(.login) .side nav a.active .nav-icon{background:#d7ecdd;color:#17643d}
+body:not(.login) .side nav small{margin-left:auto;float:none;background:#e3f0e6;color:#286643;font-weight:800}
+body:not(.login) .profile{border-color:#e8eee9}
+body:not(.login) .profile b{color:#253b2c}
+body:not(.login) .profile small{color:#718075}
+body:not(.login) .logout{border-radius:8px;transition:background .16s ease,color .16s ease}
+body:not(.login) .logout:hover{background:#fff3f0;color:#a23d32}
+body:not(.login) main>header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.94);border-color:#e3eae4;backdrop-filter:blur(16px);color:#617166}
+body:not(.login) main>header b{color:#24382a}
+body:not(.login) .content{max-width:1380px;padding-top:32px;padding-bottom:42px}
+body:not(.login) .title-row{gap:20px;margin-bottom:25px}
+body:not(.login) .title-row h1{color:#16281d;font-size:27px;letter-spacing:-.8px}
+body:not(.login) .title-row .eyebrow{color:#647c6b}
+body:not(.login) .title-row .muted{color:#68796e;font-size:12px}
+body:not(.login) .card,body:not(.login) .stats>div{border:1px solid var(--td-line);border-radius:var(--td-radius);background:var(--td-surface);box-shadow:var(--td-shadow)}
+body:not(.login) .card{padding:22px;margin-bottom:18px}
+body:not(.login) .card h2{color:#1b3022;font-size:16px;letter-spacing:-.2px}
+body:not(.login) .card h3{color:#263f2d}
+body:not(.login) .stats{gap:14px;margin-bottom:18px}
+body:not(.login) .stats>div{position:relative;overflow:hidden;padding:19px 20px}
+body:not(.login) .stats>div:after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#17643d,#83bf91);opacity:.85}
+body:not(.login) .stats small{color:#6a7b6e;font-size:11px;font-weight:700}
+body:not(.login) .stats b{color:#173c27;font-size:27px;letter-spacing:-.5px}
+body:not(.login) .muted{color:#69796e}
+body:not(.login) .primary,body:not(.login) button.primary{background:linear-gradient(135deg,#1d7547,#155b37);border:1px solid #155b37;border-radius:9px;color:#fff;box-shadow:0 3px 8px rgba(23,100,61,.12);font-weight:800;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+body:not(.login) .primary:hover,body:not(.login) button.primary:hover{background:linear-gradient(135deg,#17643d,#104f30);box-shadow:0 5px 13px rgba(23,100,61,.2);transform:translateY(-1px)}
+body:not(.login) .secondary-btn{border:1px solid #d7e2d9;border-radius:9px;background:#fff;color:#345540;font-weight:700;transition:background .16s ease,border-color .16s ease,color .16s ease}
+body:not(.login) .secondary-btn:hover{border-color:#9ebca5;background:#f3f8f4;color:#175b37}
+body:not(.login) .alert{border:1px solid #f2d2cb;background:#fff5f2;color:#923b31}
+body:not(.login) .success{border:1px solid #d4ead9;background:#eff8f1;color:#1c6840}
+body:not(.login) .tablewrap{border-color:#dfe8e1;border-radius:12px;box-shadow:0 4px 14px rgba(24,55,35,.035)}
+body:not(.login) .data-table th{background:linear-gradient(180deg,#f5f9f5,#edf5ee)!important;color:#405b48!important;border-bottom:1px solid #dce7de!important;font-size:10px!important;letter-spacing:.3px}
+body:not(.login) .data-table td{color:#3d5043!important;font-size:11px!important}
+body:not(.login) .data-table tbody tr:hover td{background:#f5faf6!important}
+body:not(.login) .pdf-data-table th{background:#17674d!important;color:#fff!important}
+body:not(.login) .pill,body:not(.login) .technical-status-pill{font-weight:800;letter-spacing:.1px}
+body:not(.login) input:not([type=checkbox]):not([type=radio]):not([type=file]),body:not(.login) select,body:not(.login) textarea{border:1px solid #d9e3db;border-radius:9px;background:#fff;color:#203529;transition:border-color .16s ease,box-shadow .16s ease}
+body:not(.login) input:not([type=checkbox]):not([type=radio]):not([type=file]):hover,body:not(.login) select:hover,body:not(.login) textarea:hover{border-color:#afc5b4}
+body:not(.login) input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,body:not(.login) select:focus,body:not(.login) textarea:focus{border-color:#318457;box-shadow:0 0 0 3px rgba(49,132,87,.14);outline:0}
+body:not(.login) input::placeholder,body:not(.login) textarea::placeholder{color:#87958b;opacity:1}
+body:not(.login) .formgrid label{color:#34493a;font-size:11px;font-weight:750}
+body:not(.login) fieldset{border-color:#dce7de;border-radius:12px}
+body:not(.login) .notice-input-card{border-top:3px solid #2c8551}
+body:not(.login) .notice-extra-section{border-color:#dce7de;border-radius:13px;background:linear-gradient(180deg,#fbfdfb,#f7faf7)}
+body:not(.login) .notice-terms-list label,body:not(.login) .notice-address-options label{border-color:#e0e8e1;background:#fff;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+body:not(.login) .notice-terms-list label:hover,body:not(.login) .notice-address-options label:hover{border-color:#9ebda5;background:#f8fcf8;box-shadow:0 2px 8px rgba(23,100,61,.06)}
+body:not(.login) .fund-modal-card,body:not(.login) .finalize-preview-dialog,body:not(.login) .participants-dialog,body:not(.login) .agency-details-dialog{border:1px solid #dfe8e1;border-radius:16px;box-shadow:0 18px 60px rgba(19,40,25,.24)}
+body:not(.login) :focus-visible{outline:3px solid rgba(49,132,87,.55);outline-offset:2px}
+body:not(.login) .empty{color:#64756a}
+body:not(.login) footer{color:#68796e}
+@media(min-width:761px){
+ body:not(.login) .content{padding-left:42px;padding-right:42px}
+ body:not(.login) .title-row>.primary,body:not(.login) .title-row>button{min-height:43px;padding:11px 16px}
+ body:not(.login) .notice-input-grid{gap:13px 18px}
+ body:not(.login) .notice-form-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:15px;border-top:1px solid #e8eee9}
+ body:not(.login) .notice-form-actions>*{min-height:42px}
+}
+/* The sign-in screen shares the refreshed visual language without changing auth behavior. */
+body.login{min-height:100vh;background:radial-gradient(ellipse at 12% 14%,rgba(95,171,121,.24),transparent 32%),radial-gradient(ellipse at 90% 88%,rgba(36,113,74,.35),transparent 38%),linear-gradient(145deg,#102f21,#184c34 54%,#103927);padding:24px}
+body.login .login-box{width:min(430px,100%);padding:38px 36px;border:1px solid rgba(255,255,255,.68);border-radius:22px;background:rgba(255,255,255,.98);box-shadow:0 24px 80px rgba(5,26,15,.28)}
+body.login .login-box .logo{margin:0 0 34px;font-size:24px}
+body.login .login-box .eyebrow{margin:0;color:#37724c;font-weight:800;letter-spacing:1.35px}
+body.login .login-box h1{margin:10px 0;color:#172c1f;font-size:28px;letter-spacing:-.6px}
+body.login .login-box>p{color:#637267;font-size:13px;line-height:1.55}
+body.login .login-box label{color:#34483a;font-size:12px}
+body.login .login-box input:not([type=hidden]){height:46px;border:1px solid #dbe5dc;border-radius:10px;background:#fbfdfb;color:#1e3225;font-size:14px}
+body.login .login-box input:not([type=hidden]):focus{border-color:#2f8550;box-shadow:0 0 0 3px rgba(47,133,80,.14)}
+body.login .login-box .primary{min-height:48px;border-radius:10px;font-size:13px}
+body.login .demo{border:1px solid #e3ece4;border-radius:10px;background:#f5faf5;color:#5e7162;font-size:10px}
+@media(max-width:760px){body.login{padding:16px}body.login .login-box{padding:28px 22px;border-radius:20px}body.login .login-box .logo{margin-bottom:28px}}
