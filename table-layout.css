@@ -9,3 +9,6 @@ html body .content .tablewrap>table input[type=file]{font-size:8px;}
 html body .content .nit-works-table th:last-child,html body .content .nit-works-table td:last-child{position:sticky;right:0;z-index:5;background:#fff;box-shadow:-5px 0 9px rgba(24,52,33,.06)}
 html body .content .nit-works-table th:last-child{z-index:6;background:#f3f7f4}
 @media(max-width:760px){html body .content .tablewrap>table th{font-size:7px!important;padding:7px 4px!important}html body .content .tablewrap>table td{font-size:8px!important;padding:7px 4px!important}.work-action-stack{min-width:0}.agency-name-chips{min-width:0}.financial-bids-table .bid-file-cell input[type=file]{font-size:7px}}
+/* High-visibility opening action stays in the final progress-table column. */
+html body .content .technical-progress-card .nit-works-table th:last-child,html body .content .technical-progress-card .nit-works-table td:last-child{width:142px!important;min-width:142px!important}
+html body .content .technical-progress-card .nit-works-table td:last-child .open-opening-record{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:38px;width:100%;padding:9px 7px!important;background:#17643d!important;color:#fff!important;font-size:9px!important;font-weight:900!important;letter-spacing:.45px;border-radius:8px}
