@@ -105,6 +105,8 @@ CREATE TABLE IF NOT EXISTS tender_financial_bids (
  quoted_percentage DECIMAL(8,3) NULL,
  quote_sign CHAR(1) NOT NULL DEFAULT '-',
  bid_file VARCHAR(255) NOT NULL DEFAULT '',
+ financial_decision VARCHAR(20) NOT NULL DEFAULT 'Pending',
+ financial_rejection_reason TEXT NULL,
  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
  PRIMARY KEY (notice_id, work_id, agency_id),
  FOREIGN KEY (notice_id, work_id) REFERENCES tender_notice_works(notice_id, work_id) ON DELETE CASCADE,
