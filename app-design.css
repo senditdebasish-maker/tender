@@ -205,3 +205,41 @@ body:not(.login) .table-actions,body:not(.login) .form-actions,body:not(.login) 
 .notice-table-card .pdf-data-table .table-value-pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:4px 9px;border:1px solid #dcebe0;border-radius:999px;background:#f0f7f2;color:#3d694c;font-size:11px;font-weight:650;line-height:1.25;white-space:nowrap}
 .notice-table-card .pdf-data-table input.work-select{width:19px!important;height:19px!important;margin:0 auto!important;accent-color:#17643d;cursor:pointer}
 @media(max-width:760px){.notice-table-card .tablewrap.pdf-import-table{max-height:70vh;overflow:auto!important}.notice-table-card .pdf-data-table{min-width:2250px!important}.notice-table-card .pdf-data-table th{font-size:11px!important;padding:12px!important}.notice-table-card .pdf-data-table td{font-size:13px!important;padding:11px 12px!important}}
+/* Seven-column, single-screen summary for the Create Notice selection grid. */
+.notice-table-card .tablewrap.notice-grouped-wrap{width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:visible!important;max-height:none!important;border:1px solid #e5e7eb!important;border-radius:10px!important;box-shadow:0 3px 12px rgba(26,51,34,.05)!important}
+.notice-table-card .notice-grouped-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+.notice-table-card .notice-grouped-table th{padding:14px 12px!important;background:#f4f7f5!important;color:#42574a!important;border:0!important;border-bottom:1px solid #dfe7e1!important;font-size:11px!important;font-weight:700!important;letter-spacing:.35px!important;text-align:left!important;white-space:nowrap!important}
+.notice-table-card .notice-grouped-table td{padding:10px 12px!important;background:#fff!important;color:#34443b!important;border:0!important;border-bottom:1px solid #e5e7eb!important;font-size:12px!important;line-height:1.4!important;vertical-align:middle!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
+.notice-table-card .notice-grouped-table tbody tr:hover td{background:#f7faf8!important}
+.notice-table-card .notice-grouped-table .serial-col{width:4%!important;text-align:center!important;font-weight:800!important;font-variant-numeric:tabular-nums}
+.notice-table-card .notice-grouped-table .details-col{width:30%!important}
+.notice-table-card .notice-grouped-table .theme-sector-col{width:16%!important}
+.notice-table-card .notice-grouped-table .location-col{width:12%!important}
+.notice-table-card .notice-grouped-table .scheme-col{width:13%!important}
+.notice-table-card .notice-grouped-table .cost-funds-col{width:20%!important;text-align:right!important;font-variant-numeric:tabular-nums}
+.notice-table-card .notice-grouped-table .select-col{width:5%!important;text-align:center!important}
+.notice-table-card .activity-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;margin-bottom:5px}
+.notice-table-card .activity-id{color:#155844;font-size:13px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notice-table-card .activity-title{color:#253b2e;font-size:13px;font-weight:750;line-height:1.35;overflow-wrap:break-word}
+.notice-table-card .activity-description{margin-top:4px;color:#6c7870;font-size:12px;line-height:1.4;overflow-wrap:break-word}
+.notice-table-card .theme-name{color:#344b3c;font-weight:700}
+.notice-table-card .sector-tag,.notice-table-card .asset-location{margin-top:4px;color:#748078;font-size:11px}
+.notice-table-card .asset-location span{font-weight:700;color:#53675a}
+.notice-table-card .estimated-cost{color:#243c2e;font-size:13px;font-weight:800;white-space:nowrap}
+.notice-table-card .fund-breakdown{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:3px 7px;margin-top:5px;color:#6d7971;font-size:10px;line-height:1.35}
+.notice-table-card .fund-breakdown .table-number{font-size:inherit;font-weight:600;white-space:nowrap}
+.notice-table-card .notice-grouped-table .table-value-pill{padding:3px 7px;font-size:10px}
+.notice-table-card .notice-grouped-table input.work-select{width:19px!important;height:19px!important;margin:0 auto!important;accent-color:#17643d;cursor:pointer}
+@media(max-width:760px){
+ .notice-table-card .notice-grouped-table,.notice-table-card .notice-grouped-table tbody{display:block!important;width:100%!important;min-width:0!important}
+ .notice-table-card .notice-grouped-table thead{display:none!important}
+ .notice-table-card .notice-grouped-table tbody{display:grid!important;gap:9px;padding:8px}
+ .notice-table-card .notice-grouped-table tbody tr{display:grid!important;grid-template-columns:1fr 1fr;border:1px solid #e5ebe6;border-radius:10px;overflow:hidden;background:#fff}
+ .notice-table-card .notice-grouped-table td{width:auto!important;padding:8px!important;font-size:11px!important}
+ .notice-table-card .notice-grouped-table td:before{content:attr(data-label);display:block;margin-bottom:4px;color:#748178;font-size:9px;font-weight:750;letter-spacing:.2px;text-transform:uppercase}
+ .notice-table-card .notice-grouped-table .details-col{grid-column:1/-1}
+ .notice-table-card .notice-grouped-table .cost-funds-col{text-align:left!important}
+ .notice-table-card .fund-breakdown{justify-content:flex-start}
+ .notice-table-card .notice-grouped-table .select-col{display:flex!important;align-items:center;justify-content:flex-start;gap:8px}
+ .notice-table-card .notice-grouped-table .select-col:before{margin:0}
+}
