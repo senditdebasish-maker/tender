@@ -286,3 +286,7 @@ body:has(.notice-input-card){--notice-ink:#203529;--notice-green:#17643d;--notic
  .opening-calculation-card.is-processing-work .participant-table-toolbar button{width:100%;justify-content:center}
  .opening-calculation-card.is-processing-work .participants-inline-panel:not([hidden]) .participants-dialog{padding:13px}
 }
+
+/* The opening-calculation route is intentionally rendered as a blank page. */
+body.opening-calculation-empty{min-height:100dvh!important;margin:0!important;background:#fff!important}
+body.opening-calculation-empty>*{display:none!important}
