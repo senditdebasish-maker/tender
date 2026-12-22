@@ -82,3 +82,13 @@ body.login .login-box input:not([type=hidden]):focus{border-color:#2f8550;box-sh
 body.login .login-box .primary{min-height:48px;border-radius:10px;font-size:13px}
 body.login .demo{border:1px solid #e3ece4;border-radius:10px;background:#f5faf5;color:#5e7162;font-size:10px}
 @media(max-width:760px){body.login{padding:16px}body.login .login-box{padding:28px 22px;border-radius:20px}body.login .login-box .logo{margin-bottom:28px}}
+/* Imported PDF work tables: more breathing room and aligned values. */
+.pdf-import-table{overflow-x:auto!important;border:1px solid #dce7de!important;border-radius:13px!important;background:#fff!important;box-shadow:0 5px 16px rgba(24,55,35,.045)!important}
+.pdf-import-table .pdf-data-table{min-width:1080px!important;border-collapse:separate;border-spacing:0;background:#fff}
+.pdf-import-table .pdf-data-table th{padding:13px 9px!important;text-align:center!important;vertical-align:middle!important;font-size:9px!important;line-height:1.4!important;letter-spacing:.2px}
+.pdf-import-table .pdf-data-table td{padding:11px 9px!important;text-align:center!important;vertical-align:middle!important;line-height:1.5!important;font-size:9px!important}
+.pdf-import-table .pdf-data-table tbody tr:nth-child(even) td{background:#f7faf7}
+.pdf-import-table .pdf-data-table tbody tr:hover td{background:#edf7ef!important}
+.pdf-import-table .pdf-data-table .activity-number-cell{font-weight:800!important;color:#145b37!important;font-variant-numeric:tabular-nums;white-space:nowrap!important}
+.pdf-import-table .pdf-data-table input[type=checkbox]{display:block;margin:0 auto}
+@media(max-width:760px){.pdf-import-table{overflow:visible!important;border:0!important;box-shadow:none!important}.pdf-import-table .pdf-data-table{min-width:0!important}.pdf-import-table .pdf-data-table th{text-align:center!important}.pdf-import-table .pdf-data-table td{text-align:center!important}.pdf-import-table .pdf-data-table td:before{text-align:left!important}}
