@@ -167,3 +167,18 @@ body:not(.login) .table-actions,body:not(.login) .form-actions,body:not(.login) 
  .notice-table-card .pdf-data-table td{font-size:9px!important;padding:7px!important}
  .notice-table-card .pdf-data-table td.select-col{width:auto!important;min-width:0!important;border-left:0!important;padding-left:7px!important}
 }
+/* Column widths for the selection grid; keep fund labels whole and the checkbox isolated. */
+.notice-table-card .pdf-data-table .serial-col{width:4%!important}
+.notice-table-card .pdf-data-table .theme-col{width:5%!important}
+.notice-table-card .pdf-data-table .activity-number-col{width:7%!important}
+.notice-table-card .pdf-data-table .activity-code-col{width:4%!important}
+.notice-table-card .pdf-data-table .activity-name-col{width:12%!important}
+.notice-table-card .pdf-data-table .activity-description-col{width:17%!important}
+.notice-table-card .pdf-data-table .activity-location-col,.notice-table-card .pdf-data-table .asset-location-col{width:5%!important}
+.notice-table-card .pdf-data-table .activity-for-col,.notice-table-card .pdf-data-table .sector-col{width:4%!important}
+.notice-table-card .pdf-data-table .cost-col,.notice-table-card .pdf-data-table .output-col{width:5%!important}
+.notice-table-card .pdf-data-table .scheme-col{width:6%!important}
+.notice-table-card .pdf-data-table .general-fund-col,.notice-table-card .pdf-data-table .sc-fund-col,.notice-table-card .pdf-data-table .st-fund-col{width:5%!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+.notice-table-card .pdf-data-table th.select-col,.notice-table-card .pdf-data-table td.select-col{width:5%!important;min-width:56px!important;padding-left:14px!important;border-left:2px solid #cbd9ce!important}
+.notice-table-card .pdf-data-table th.st-fund-col,.notice-table-card .pdf-data-table td.st-fund-col{padding-right:8px!important}
+@media(max-width:760px){.notice-table-card .pdf-data-table .st-fund-col,.notice-table-card .pdf-data-table .sc-fund-col,.notice-table-card .pdf-data-table .general-fund-col{width:auto!important;white-space:normal!important}.notice-table-card .pdf-data-table td.select-col{min-width:0!important;padding-left:7px!important}}
