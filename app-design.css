@@ -144,3 +144,7 @@ body:not(.login) .table-actions,body:not(.login) .form-actions,body:not(.login) 
 .pdf-import-table .pdf-data-table .activity-description-col{width:18%!important;min-width:0!important}
 .pdf-import-table .pdf-data-table .activity-number-cell{white-space:normal!important}
 @media(max-width:760px){.pdf-import-table .pdf-data-table{width:100%!important;min-width:0!important}.pdf-import-table .pdf-data-table th,.pdf-import-table .pdf-data-table td{font-size:8px!important;padding:6px 4px!important}.pdf-import-table .pdf-data-table .activity-name-col,.pdf-import-table .pdf-data-table .activity-description-col{width:auto!important}}
+/* Keep the final Create Notice selection column visually separate from funding columns. */
+.pdf-import-table .pdf-data-table th.select-col,.pdf-import-table .pdf-data-table td.select-col{width:64px!important;min-width:64px!important;padding-left:12px!important;border-left:2px solid #d9e4dc!important;text-align:center!important}
+.pdf-import-table .pdf-data-table td.select-col input.work-select{margin:0 auto!important}
+@media(max-width:760px){.pdf-import-table .pdf-data-table td.select-col{width:auto!important;min-width:0!important;padding-left:8px!important;border-left:0!important}.pdf-import-table .pdf-data-table td.select-col input.work-select{justify-self:center!important}}
