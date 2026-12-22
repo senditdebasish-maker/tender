@@ -136,39 +136,3 @@
   .side nav a{scroll-margin-inline:12px}
   .mobile-account-menu button{min-height:46px}
 }
-
-/* Final fit-to-container pass: no horizontal table scrolling; cells wrap to content. */
-html body .content .tablewrap,
-html body .content .financial-bids-wrap,
-html body .content .nit-works-wrap,
-html body .content .opening-calculation-card .tablewrap,
-html body .content .participant-decision-table-wrap,
-html body .content .aoc-bid-table-wrap{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;overscroll-behavior-x:none!important;scrollbar-width:none!important}
-html body .content .tablewrap>table,
-html body .content .tablewrap>table:not(.pdf-data-table),
-html body .content .tablewrap>.data-table,
-html body .content .tablewrap>.nit-works-table,
-html body .content .tablewrap>.financial-bids-table,
-html body .content .tablewrap>.agency-table,
-html body .content .tablewrap>.aoc-bid-table,
-html body .content .tablewrap>.participant-decision-table,
-html body .content .tablewrap>.financial-decision-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:auto!important}
-html body .content .tablewrap>table th,
-html body .content .tablewrap>table td{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
-html body .content .tablewrap>table th{hyphens:auto;line-height:1.25!important}
-html body .content .tablewrap>table td{line-height:1.35!important}
-html body .content .tablewrap:has(.agency-table)::after,
-html body .content .tablewrap:has(.participant-decision-table)::after,
-html body .content .tablewrap:has(.financial-decision-table)::after,
-html body .content .tablewrap:has(.financial-bids-table)::after,
-html body .content .financial-bids-wrap:after,
-html body .content .opening-calculation-card .tablewrap:after{content:none!important;display:none!important}
-html body .content{max-width:100%;min-width:0}
-html body{overflow-x:hidden}
-@media(max-width:760px){
- html body .content .tablewrap>table:not(.pdf-data-table){width:100%!important;min-width:0!important;max-width:100%!important;table-layout:auto!important}
- html body .content .tablewrap>table:not(.data-table):not(.pdf-data-table){font-size:7px!important}
- html body .content .tablewrap>table:not(.data-table):not(.pdf-data-table) th{padding:6px 3px!important;font-size:7px!important}
- html body .content .tablewrap>table:not(.data-table):not(.pdf-data-table) td{padding:6px 3px!important;font-size:8px!important}
- html body .content .tablewrap>table.data-table:has(td[data-label]){min-width:0!important}
-}
