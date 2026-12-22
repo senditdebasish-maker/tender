@@ -56,3 +56,4 @@
 /* Stack each saved fund and its management controls vertically. */
 .fund-manager-list{grid-template-columns:minmax(0,1fr)}.fund-manager-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border:1px solid #dce4ee;border-radius:10px;background:#fff}.fund-manager-row input{width:100%;box-sizing:border-box}.fund-manager-row button{width:100%;justify-content:center}.fund-manager-row input,.fund-manager-row button{align-self:stretch}
 .published-notice-download,.published-notice-download:hover,.published-notice-download:focus{background:#c62828!important;border-color:#b71c1c!important;color:#fff!important}.published-notice-download:hover{filter:brightness(.93)}
+.activity-number-cell{font-variant-numeric:tabular-nums;font-weight:800!important;color:#174f34!important;white-space:nowrap!important}
