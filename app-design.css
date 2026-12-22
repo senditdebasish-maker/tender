@@ -92,3 +92,9 @@ body.login .demo{border:1px solid #e3ece4;border-radius:10px;background:#f5faf5;
 .pdf-import-table .pdf-data-table .activity-number-cell{font-weight:800!important;color:#145b37!important;font-variant-numeric:tabular-nums;white-space:nowrap!important}
 .pdf-import-table .pdf-data-table input[type=checkbox]{display:block;margin:0 auto}
 @media(max-width:760px){.pdf-import-table{overflow:visible!important;border:0!important;box-shadow:none!important}.pdf-import-table .pdf-data-table{min-width:0!important}.pdf-import-table .pdf-data-table th{text-align:center!important}.pdf-import-table .pdf-data-table td{text-align:center!important}.pdf-import-table .pdf-data-table td:before{text-align:left!important}}
+/* Give the compact code field space back to the long work description. */
+.pdf-import-table .pdf-data-table.has-activity-code{table-layout:fixed!important;width:100%!important;min-width:1200px!important}
+.pdf-import-table .pdf-data-table .activity-code-col{width:8%!important;max-width:105px}
+.pdf-import-table .pdf-data-table .activity-description-col{width:34%!important;min-width:300px}
+.pdf-import-table .pdf-data-table th,.pdf-import-table .pdf-data-table td{overflow-wrap:anywhere;word-break:normal}
+@media print{ @page{size:landscape;margin:12mm} }
