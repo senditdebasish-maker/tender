@@ -226,3 +226,63 @@ body:has(.notice-input-card){--notice-ink:#203529;--notice-green:#17643d;--notic
  .selected-work-summary .summary-heading{align-items:flex-start;flex-direction:column}
 }
 @media(min-width:761px){.notice-input-card .notice-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.notice-input-card .work-notice-details .notice-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Technical opening: notice overview -> per-work process -> Tender ID -> participants. */
+.opening-calculation-card{border:1px solid #d9e6dc!important;border-radius:18px!important;background:#fff!important;box-shadow:0 10px 30px rgba(24,60,36,.07)!important}
+.opening-calculation-heading{align-items:flex-start;padding:18px 18px 15px;border-radius:13px;background:linear-gradient(115deg,#e9f6ec,#eef5ff 62%,#fff5e2)}
+.opening-calculation-heading h2{color:#203d2b;font-size:20px;line-height:1.35}
+.opening-calculation-heading .eyebrow{color:#33754a}
+.opening-calculation-card .notice-meta-grid{gap:1px;overflow:hidden;border:1px solid #dbe8de;border-radius:12px;background:#dbe8de}
+.opening-calculation-card .notice-meta-grid>div{min-width:0;padding:12px;background:#fbfefb}
+.opening-calculation-card .notice-meta-grid small{color:#687d6e;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.opening-calculation-card .notice-meta-grid b{color:#263f2e;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.opening-work-queue{margin-top:20px;padding:19px;border:1px solid #d4e6d8;border-radius:16px;background:linear-gradient(145deg,#f4fbf5,#f6f9ff 65%,#fffaf0)}
+.opening-work-queue>header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:0 0 15px}
+.opening-work-queue>header h3{margin:4px 0;color:#203e2c;font-size:17px}
+.opening-work-queue>header p{margin:0;max-width:600px;color:#5b6d60}
+.opening-queue-count{padding:7px 11px;border:1px solid #cce2d1;border-radius:999px;background:#fff;color:#26613a;font-size:11px;font-weight:800;white-space:nowrap}
+.opening-work-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.opening-work-card{display:grid;grid-template-rows:auto 1fr auto;gap:13px;min-width:0;padding:16px;border:1px solid #dce9df;border-radius:14px;background:#fff;box-shadow:0 4px 12px rgba(31,68,40,.045);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.opening-work-card:hover{transform:translateY(-2px);border-color:#acd0b5;box-shadow:0 9px 22px rgba(31,68,40,.09)}
+.opening-work-ref{display:inline-flex;padding:5px 9px;border-radius:7px;background:#e8f5eb;color:#25623b;font-size:9px;font-weight:800;letter-spacing:.04em}
+.opening-work-identity h4{margin:9px 0 0;color:#233d2c;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.opening-work-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.opening-work-card dl>div{min-width:0;padding:9px;border:1px solid #e9efea;border-radius:9px;background:#fbfdfb}
+.opening-work-card dt{margin:0 0 4px;color:#738378;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.opening-work-card dd{margin:0;color:#31483a;font-size:10px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.opening-process-work{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:11px 13px;border-radius:10px;background:linear-gradient(110deg,#17643d,#2d8551);color:white;font-size:12px;font-weight:800;text-decoration:none}
+.opening-process-work:hover{background:#135434}
+.opening-active-work{display:flex;align-items:center;gap:13px;margin:16px 0;padding:14px;border:1px solid #dce9df;border-radius:13px;background:linear-gradient(120deg,#f4faf5,#f1f6ff)}
+.opening-active-work>div{min-width:0}
+.opening-active-work h3{margin:4px 0 0;color:#203c2b;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.opening-active-work .eyebrow{color:#39734b;font-size:9px;font-weight:800}
+.opening-calculation-card.is-processing-work .tender-id-panel{margin:15px 0;padding:18px;border:1px solid #cfe2d3;border-radius:14px;background:linear-gradient(130deg,#eef8f0,#f5f9ff)}
+.opening-calculation-card.is-processing-work .tender-id-panel>div:first-child h3:before{content:'1';display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:#236d40;color:#fff;font-size:13px;vertical-align:middle}
+.opening-calculation-card.is-processing-work .tender-id-panel>div:first-child h3{color:#23452f;font-size:14px;line-height:1.5}
+.opening-calculation-card.is-processing-work .participant-table-toolbar{margin:18px 0 10px;padding:14px;border:1px solid #d9e7dc;border-radius:13px;background:linear-gradient(115deg,#fff8e8,#f8fbff)}
+.opening-calculation-card.is-processing-work .participant-table-toolbar .eyebrow:before{content:'2  ';color:#9b762a}
+.opening-calculation-card.is-processing-work .participant-table-toolbar p{margin:4px 0 0}
+.opening-calculation-card.is-processing-work .participant-table-toolbar button{min-height:46px}
+.opening-calculation-card.is-processing-work .participant-form>.tablewrap{display:none!important}
+.opening-calculation-card.is-processing-work .participants-inline-panel:not([hidden]){position:static;display:block!important;margin:10px 0;padding:0;background:transparent}
+.opening-calculation-card.is-processing-work .participants-inline-panel:not([hidden]) .participants-dialog{width:100%;max-height:none;overflow:visible;border:1px solid #dce8df;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(31,63,39,.07)}
+.opening-calculation-card.is-processing-work .participant-decision-section{margin-top:17px;border-color:#e6ddc6;background:linear-gradient(150deg,#fffaf0,#fff)}
+@media(max-width:760px){
+ .opening-calculation-heading{padding:14px;flex-direction:column}
+ .opening-calculation-card .notice-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .opening-calculation-card .notice-meta-grid>div{padding:10px}
+ .opening-calculation-card .notice-meta-grid b{font-size:11px}
+ .opening-work-queue{margin:15px -2px 0;padding:13px;border-radius:14px}
+ .opening-work-queue>header{flex-direction:column;gap:8px}
+ .opening-work-queue>header h3{font-size:15px}
+ .opening-work-cards{grid-template-columns:minmax(0,1fr);gap:10px}
+ .opening-work-card{gap:11px;padding:13px;border-radius:13px}
+ .opening-work-card dl{gap:7px}
+ .opening-work-card dl>div{padding:8px}
+ .opening-active-work{align-items:flex-start;flex-direction:column;padding:12px}
+ .opening-active-work>.secondary-btn{min-height:42px}
+ .opening-calculation-card.is-processing-work .tender-id-panel{padding:13px}
+ .opening-calculation-card.is-processing-work .participant-table-toolbar{align-items:stretch;flex-direction:column;padding:12px}
+ .opening-calculation-card.is-processing-work .participant-table-toolbar button{width:100%;justify-content:center}
+ .opening-calculation-card.is-processing-work .participants-inline-panel:not([hidden]) .participants-dialog{padding:13px}
+}
