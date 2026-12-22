@@ -148,3 +148,22 @@ body:not(.login) .table-actions,body:not(.login) .form-actions,body:not(.login) 
 .pdf-import-table .pdf-data-table th.select-col,.pdf-import-table .pdf-data-table td.select-col{width:64px!important;min-width:64px!important;padding-left:12px!important;border-left:2px solid #d9e4dc!important;text-align:center!important}
 .pdf-import-table .pdf-data-table td.select-col input.work-select{margin:0 auto!important}
 @media(max-width:760px){.pdf-import-table .pdf-data-table td.select-col{width:auto!important;min-width:0!important;padding-left:8px!important;border-left:0!important}.pdf-import-table .pdf-data-table td.select-col input.work-select{justify-self:center!important}}
+/* Notice work-selection table: denser, balanced columns with a clear Select gutter. */
+.notice-table-card{min-width:0;overflow:hidden}
+.notice-table-card .tablewrap{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.notice-table-card .pdf-data-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+.notice-table-card .pdf-data-table th,.notice-table-card .pdf-data-table td{padding:7px 3px!important;font-size:7.5px!important;line-height:1.25!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.notice-table-card .pdf-data-table .activity-name-col{width:13%!important}
+.notice-table-card .pdf-data-table .activity-description-col{width:16%!important}
+.notice-table-card .pdf-data-table .activity-code-col{width:4%!important}
+.notice-table-card .pdf-data-table .activity-number-col{width:6%!important}
+.notice-table-card .pdf-data-table th.select-col,.notice-table-card .pdf-data-table td.select-col{width:64px!important;min-width:64px!important;padding-left:12px!important;border-left:2px solid #d8e3db!important;text-align:center!important}
+.notice-table-card .pdf-data-table td.select-col input.work-select{display:block!important;width:18px!important;height:18px!important;margin:0 auto!important;accent-color:#17643d}
+@media(max-width:760px){
+ .notice-table-card{padding:14px!important}
+ .notice-table-card .tablewrap{overflow:visible!important}
+ .notice-table-card .pdf-data-table{min-width:0!important;width:100%!important}
+ .notice-table-card .pdf-data-table th{font-size:8px!important}
+ .notice-table-card .pdf-data-table td{font-size:9px!important;padding:7px!important}
+ .notice-table-card .pdf-data-table td.select-col{width:auto!important;min-width:0!important;border-left:0!important;padding-left:7px!important}
+}
