@@ -1,6 +1,6 @@
 # Dompdf setup for notice PDFs
 
-The notice template is submitted to the authenticated `index.php` action and rendered server-side with Dompdf. The existing browser PDF renderer remains as a compatibility fallback.
+The notice data from the authenticated notice form is posted to `index.php`, which renders `templates/tender-notice-dompdf.php` server-side with Dompdf. That PHP view uses normal document flow and expanding table rows, so following paragraphs move below the last work row instead of overlapping it. The previous browser PDF renderer remains as a compatibility fallback.
 
 ## Install in the Tender project folder
 
