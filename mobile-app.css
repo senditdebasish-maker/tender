@@ -290,3 +290,17 @@ body:has(.notice-input-card){--notice-ink:#203529;--notice-green:#17643d;--notic
 /* The opening-calculation route is intentionally rendered as a blank page. */
 body.opening-calculation-empty{min-height:100dvh!important;margin:0!important;background:#fff!important}
 body.opening-calculation-empty>*{display:none!important}
+
+/* Auto-calculated work-level EMD and credential values in the notice form. */
+.notice-emd-field{display:grid;align-content:start;gap:7px;min-width:0;padding:12px 13px;border:1px solid #d8e8dc;border-radius:12px;background:linear-gradient(145deg,#f2faf4,#fff)}
+.notice-emd-field>.notice-field-label{color:#314a39;font-size:11px;font-weight:750;line-height:1.45}
+.notice-emd-field>.notice-emd-amount{width:100%;min-height:42px;padding:9px 11px;border:1px solid #d8e4da;border-radius:9px;background:#f8fbf8;color:#23452f;font-size:14px;font-weight:800}
+.notice-emd-options{display:flex;align-items:center;gap:8px;min-width:0;margin:2px 0 0;padding:7px;border:1px solid #dbe8de;border-radius:10px;background:#fff}
+.notice-emd-options legend{padding:0 5px;color:#607365;font-size:9px;font-weight:800}
+.notice-emd-options label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;flex:1;padding:6px 9px;border:1px solid #e1e9e2;border-radius:8px;background:#f9fcf9;color:#385241;font-size:12px;font-weight:800;cursor:pointer}
+.notice-emd-options label:has(input:checked){border-color:#83b891;background:#e9f6ec;color:#205d36;box-shadow:0 0 0 2px rgba(43,122,66,.08)}
+.notice-emd-options input[type=radio]{width:18px;height:18px;margin:0;accent-color:#247244}
+.notice-input-grid>label:has(.notice-credential-amount){border-color:#d8e6f1;background:linear-gradient(145deg,#f1f7fc,#fff)}
+.notice-credential-amount[readonly]{font-weight:800;color:#244c72!important;background:#f7fbff!important}
+.notice-calculation-note{display:block;margin-top:5px;color:#667889;font-size:10px;font-weight:500;line-height:1.4}
+@media(max-width:760px){.notice-emd-field{padding:10px 11px;border-radius:11px}.notice-emd-options{gap:7px;padding:6px}.notice-emd-options label{min-height:44px;font-size:13px}}
