@@ -304,3 +304,33 @@ body.opening-calculation-empty>*{display:none!important}
 .notice-credential-amount[readonly]{font-weight:800;color:#244c72!important;background:#f7fbff!important}
 .notice-calculation-note{display:block;margin-top:5px;color:#667889;font-size:10px;font-weight:500;line-height:1.4}
 @media(max-width:760px){.notice-emd-field{padding:10px 11px;border-radius:11px}.notice-emd-options{gap:7px;padding:6px}.notice-emd-options label{min-height:44px;font-size:13px}}
+
+/* More structured, serial-numbered work cards across the notice form. */
+.notice-input-card form>.notice-input-grid:before{content:'1  ·  Notice dates and memo';display:flex;align-items:center;grid-column:1/-1;min-height:40px;margin:2px 0 0;padding:0 13px;border-left:4px solid #43885a;border-radius:8px;background:linear-gradient(90deg,#eaf6ed,#f4f8ff);color:#28573a;font-size:12px;font-weight:850;letter-spacing:.01em}
+.work-notice-details>h3:after{content:'STEP 2';margin-left:auto;padding:6px 9px;border:1px solid #d5e7d9;border-radius:999px;background:#fff;color:#53705b;font-size:9px;letter-spacing:.06em}
+.notice-work-form-card{position:relative;overflow:visible!important;padding:20px 17px 16px!important;border:1px solid #ccdfd0!important;border-radius:16px!important;background:linear-gradient(150deg,#f5fbf6,#fff 54%,#f4f8ff)!important;box-shadow:0 6px 18px rgba(31,72,42,.06)!important;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.notice-work-form-card:focus-within{border-color:#8eb99a!important;box-shadow:0 9px 23px rgba(31,91,49,.1)!important}
+.notice-work-form-card>legend{display:flex!important;align-items:center;gap:7px;max-width:calc(100% - 14px)!important;padding:6px 10px!important;border:1px solid #cfe3d3!important;border-radius:10px!important;background:#fff!important;color:#435c49!important;font-size:10px!important;line-height:1.5!important}
+.notice-work-serial{flex:0 0 auto;padding:4px 7px;border-radius:6px;background:#236b40;color:#fff;font-size:9px;font-weight:900;letter-spacing:.04em}
+.notice-work-ref{flex:0 0 auto;padding:4px 7px;border-radius:6px;background:#eaf4ff;color:#275884;font-size:9px;font-weight:850}
+.notice-work-form-card>.formgrid{margin-top:4px}
+.notice-work-form-card .notice-input-grid>label{background:#fff}
+.notice-work-form-card .notice-work-documents{margin-top:15px!important}
+.notice-input-card .notice-extra-section:not(.notice-terms-section){position:relative;border-color:#dcd5ef!important;border-radius:15px!important;background:linear-gradient(140deg,#f7f4ff,#fff 75%)!important}
+.notice-input-card .notice-extra-section:not(.notice-terms-section)>h3{display:flex;align-items:center;gap:9px;color:#514276}
+.notice-input-card .notice-extra-section:not(.notice-terms-section)>h3:before{content:'📨';display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;font-size:18px}
+.notice-input-card .notice-address-options{gap:8px}
+.notice-input-card .notice-address-options label{min-height:46px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.92)}
+.notice-input-card .notice-address-options label:has(input:checked){border-color:#b7a9dd;background:#f4f0ff;color:#463773}
+.notice-input-card .notice-copy-addresses{margin-top:14px}
+.notice-input-card .notice-form-actions{gap:10px}
+.notice-input-card .notice-form-actions button[type=submit].primary{box-shadow:0 5px 12px rgba(31,106,59,.18)}
+@media(max-width:760px){
+ .notice-input-card form>.notice-input-grid:before{min-height:38px;padding:0 10px;font-size:11px}
+ .notice-work-form-card{padding:17px 11px 12px!important;border-radius:14px!important}
+ .notice-work-form-card>legend{flex-wrap:wrap;gap:5px;max-width:100%!important;font-size:10px!important}
+ .notice-work-serial,.notice-work-ref{font-size:8px}
+ .work-notice-details>h3:after{font-size:8px;padding:5px 7px}
+ .notice-input-card .notice-address-options label{min-height:48px;padding:11px}
+}
+@media(min-width:761px){.notice-input-card .notice-work-form-card .notice-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
