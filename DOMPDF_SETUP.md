@@ -1,5 +1,5 @@
-# Editable notice print view
+# Notice PDF generation
 
-The notice actions open a browser-editable NIT view assembled from the current notice and selected work data in `index.php`. Edit any text directly, add or remove Annexure-A work rows, then use **Print / Save PDF** in the document toolbar. Terms and copy-forward addresses appear only when selected; the view does not insert sample dates or recipients.
+The notice PDF is generated from the current notice-create form or saved notice data using the PHP view at `templates/tender-notice-dompdf.php`. The view follows the A4 NIT layout supplied by the user and outputs a generated document rather than an editing screen. Annexure-A rows expand in normal document flow, and the selected terms and copy-forward addresses are rendered only when present.
 
-The view uses four A4 sections and ordinary document flow so the work table expands with its rows and subsequent paragraphs follow it. The authenticated Dompdf endpoint is not used by this browser print flow.
+The authenticated `generate_notice_pdf` action in `index.php` uses Dompdf when Composer dependencies are installed. If Dompdf is unavailable, the action returns the same generated HTML and the browser PDF renderer creates a downloadable PDF as a fallback. Install dependencies from the project root with `composer install`.
