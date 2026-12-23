@@ -334,3 +334,8 @@ body.opening-calculation-empty>*{display:none!important}
  .notice-input-card .notice-address-options label{min-height:48px;padding:11px}
 }
 @media(min-width:761px){.notice-input-card .notice-work-form-card .notice-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep memo identifiers immediately beneath the NIT number/date in the form. */
+.notice-input-card form>.notice-input-grid>.notice-nit-field{border-color:#c5dfcb;background:linear-gradient(145deg,#f2faf3,#fff)}
+.notice-input-card form>.notice-input-grid>.notice-memo-field{border-color:#d7e2f0;background:linear-gradient(145deg,#f3f7fd,#fff)}
+.notice-input-card form>.notice-input-grid>.notice-memo-field:before{content:'NIT memo detail';grid-column:1/-1;color:#5e7187;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
